@@ -18,11 +18,13 @@ Deliverables
 * Slide deck discussing the concepts we will present
 * A guide for participants to follow during the workshop
 * Several versions of the app the participants we build (from an initial template all the way to finished product)
+* Installation and configuration instructions for participants before the conference.
 
 Proposed Timeline
 * Finalize content for the workshop (1/17)
 * Fully functional apps (Android and iOS) (2/7)
 * Workshop guides completed (2/21)
+* Software installation and config instructions completed and sent to participants (2/28)
 * Workshop slides completed (3/6)
 * Practice run of the workshop 
 
