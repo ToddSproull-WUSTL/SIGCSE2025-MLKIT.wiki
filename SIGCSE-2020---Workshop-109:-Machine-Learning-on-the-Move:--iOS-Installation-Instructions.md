@@ -1,0 +1,29 @@
+iOS Workshop Instructions
+
+* Before we get started, please make sure you have the following software installed 
+    * Xcode 11.3 or later
+    * CocoaPods
+    * [Firebase Account](https://firebase.google.com/)
+
+* Download the iOS Template Application
+* Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
+* Open up the [Firebase console](https://console.firebase.google.com/) and create a new project
+    * Enter a project name and click continue
+    * Leave "Enable Analytics" selected and click continue
+    * Select a Google Analytics Account (or create a new one) and click Create Project
+    * From the newly created project's page, under "Get started by adding Firebase to your app", select iOS
+    * Enter an unique iOS Bundle ID (org.sigcse.mlkitworkshop) and click "Register App"
+    * Download the GoogleService-info.plist file and click "Next"
+    * Follow the instructions for running the pod commands from the terminal and click "Next"
+    * Add the initialization code provided to the Workshop app in Xcode and click "Next"
+    * Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace (not the .xcdoeproj file) and launch the simulator again
+    * In the Firebase console you should see your app communicating with the Firebase servers
+
+
+# Machine Learning Exercise 1 - Text Recognition
+ 
+The first example we will introduce is text recognition using ML Kit.
+
+Find the 
+    
+    
