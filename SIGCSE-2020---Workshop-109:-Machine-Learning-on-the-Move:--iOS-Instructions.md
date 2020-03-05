@@ -24,6 +24,40 @@ iOS Workshop Instructions
  
 The first example we will introduce is text recognition using ML Kit.
 
-Find the 
-    
-    
+Find the method textRecognition and paste in the code below:
+
+```
+     @IBAction func textRecognition(_ sender: Any) {
+
+        //Start the spinner while begin the text recognition process
+        theSpinner.startAnimating()
+        
+        let vision = Vision.vision()
+
+        let options = VisionCloudTextRecognizerOptions()
+        options.languageHints = ["en", "hi"]
+        
+        //   let textRecognizer = vision.cloudTextRecognizer(options: options)
+        let textRecognizer = vision.onDeviceTextRecognizer()
+        // Pass in the image for the text recognizer to work with
+        let visionImage = VisionImage(image: theImage.image!)
+        
+        textRecognizer.process(visionImage) { result, error in
+            guard error == nil, let result = result else {
+                //If you did not find text, stop spinner return
+                    self.theSpinner.stopAnimating()
+                    return
+            }
+            
+            //For each block of text found, output it to console and the app
+            //Then stop the spinner
+            for block in result.blocks {
+                let blockText = block.text
+                print(blockText)
+                self.theLog.text += "\(blockText)" + "\n"
+            }
+                self.theSpinner.stopAnimating()
+         }
+     }
+ 
+```    
