@@ -24,6 +24,13 @@ iOS Workshop Instructions
  
 The first example we will introduce is text recognition using ML Kit.
 
+Declare an instance of the Vision object at the top of the ViewController class right below the spinner object.
+
+```
+//Steps 1 and 2 - Text and Object Detection Vision instance
+    private lazy var vision = Vision.vision()
+```
+
 Find the empty method textRecognition and replace it with the code below:
 
 ```
