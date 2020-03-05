@@ -20,11 +20,11 @@ iOS Workshop Instructions
     * In the Firebase console you should see your app communicating with the Firebase servers
 
 
-# Machine Learning Exercise 1 - Text Recognition
+# ML Kit Exercise 1 - Text Recognition
  
 The first example we will introduce is text recognition using ML Kit.
 
-Find the method textRecognition and paste in the code below:
+Find the empty method textRecognition and replace it with the code below:
 
 ```
      @IBAction func textRecognition(_ sender: Any) {
@@ -60,4 +60,41 @@ Find the method textRecognition and paste in the code below:
          }
      }
  
-```    
+```   
+
+# ML Kit Exercise 2 - Object Detection
+
+The next exercise will demonstrate how to use Object Detection in ML Kit.
+
+Find the method named objectDetection and replace it with the code below.
+
+```
+     @IBAction func objectDetection(_ sender: Any) {
+        theSpinner.startAnimating()
+        let labeler = Vision.vision().onDeviceImageLabeler()
+         let image = VisionImage(image: theImage.image!)
+
+            labeler.process(image) { labels, error in
+                guard error == nil, let labels = labels else { return }
+
+                print("found stuff")
+                // Task succeeded.
+                // ...
+                for label in labels {
+                    let labelText = label.text
+                    let confidence = label.confidence!
+                    
+                    print("\(labelText), \(confidence)")
+                    self.theLog.text += "\(labelText), \(confidence)" + "\n"
+                    
+                    self.theSpinner.stopAnimating()
+                }
+                
+            }
+     }
+```
+
+# ML Kit Exercise 3 - Face Recognition
+
+
+ 
