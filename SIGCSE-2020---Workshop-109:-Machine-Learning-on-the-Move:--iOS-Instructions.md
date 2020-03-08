@@ -14,9 +14,16 @@ iOS Workshop Instructions
     * Enter an unique iOS Bundle ID (org.sigcse.mlkitworkshop) and click "Register App"
     * Download the GoogleService-info.plist file and click "Next"
     * Follow the instructions for running the pod commands from the terminal and click "Next"
-    * Add the initialization code provided to the Workshop app in Xcode and click "Next"
-    * Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace (not the .xcdoeproj file) and launch the simulator again
-    * In the Firebase console you should see your app communicating with the Firebase servers
+        * Open up the terminal and navigate to the directory containing your Xcode project
+        * Run the command ```pod init```
+        * Open up the Podfile and paste in the code below the line # Pods for MLKitWorkshop
+```
+  pod 'Firebase/MLVision'
+  pod 'Firebase/MLVisionTextModel'
+  pod 'Firebase/MLVisionFaceModel'
+  pod 'Firebase/MLVisionLabelModel'
+``` 
+* Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace (not the .xcdoeproj file) and launch the simulator again
 
 
 # ML Kit Exercise 1 - Text Recognition
