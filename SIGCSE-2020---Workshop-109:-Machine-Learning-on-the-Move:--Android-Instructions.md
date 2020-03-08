@@ -145,6 +145,7 @@ The facial recognition library also provides information about facial landmarks,
 Use the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) and the [FirebaseVisionFaceLandmark API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFaceLandmark) to extract data about the location of various facial landmarks. Then, use the provided `addImage` function to place the image of your choice on top of these landmarks to create your filter.
 
 Some hints:
+
     * You can add as many images as you want by repeatedly calling this function, once per image that you want to add. To reset the image use the "Next" and "Previous" buttons to reload the image.
     * The rotation of the image being placed can be determined using information from MLKit, but you'll have to determine which axis to use. Be aware that Android rotates images in the opposite direction than what MLKit reports, so you may need to negate the rotation to get it to work.
     * To select an image you simply need to pass in the name of the image without the extension (i.e. "marx" will pull the Groucho Marx glasses). If you want to include your own images, you need to put them in the res/drawables folder first.
