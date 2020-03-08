@@ -146,10 +146,10 @@ Use the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/andr
 
 Some hints:
 
-    * You can add as many images as you want by repeatedly calling this function, once per image that you want to add. To reset the image use the "Next" and "Previous" buttons to reload the image.
-    * The rotation of the image being placed can be determined using information from MLKit, but you'll have to determine which axis to use. Be aware that Android rotates images in the opposite direction than what MLKit reports, so you may need to negate the rotation to get it to work.
-    * To select an image you simply need to pass in the name of the image without the extension (i.e. "marx" will pull the Groucho Marx glasses). If you want to include your own images, you need to put them in the res/drawables folder first.
-    * You may need to "shift" the images a little bit to get them to fit correctly. Using magic numbers to accomplish will work but is not the cleanest way to go about it. Consider how you might use some more sophisticated arithmetic to compute the exact positioning of the images.
+* You can add as many images as you want by repeatedly calling this function, once per image that you want to add. To reset the image use the "Next" and "Previous" buttons to reload the image.
+* The rotation of the image being placed can be determined using information from MLKit, but you'll have to determine which axis to use. Be aware that Android rotates images in the opposite direction than what MLKit reports, so you may need to negate the rotation to get it to work.
+* To select an image you simply need to pass in the name of the image without the extension (i.e. "marx" will pull the Groucho Marx glasses). If you want to include your own images, you need to put them in the res/drawables folder first.
+* You may need to "shift" the images a little bit to get them to fit correctly. Using magic numbers to accomplish will work but is not the cleanest way to go about it. Consider how you might use some more sophisticated arithmetic to compute the exact positioning of the images.
 
 For additional fun you can use facial classification to apply different filters based on the state of the face being modified. For example, you could apply one filter if the face is smiling and another filter if it is not.
 
