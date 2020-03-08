@@ -9,8 +9,7 @@ iOS Workshop Instructions
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
 * Open up the [Firebase console](https://console.firebase.google.com/) and create a new project
     * Enter a project name and click continue
-    * Leave "Enable Analytics" selected and click continue
-    * Select a Google Analytics Account (or create a new one) and click Create Project
+    * Disable the "Enable Google Analytics for this project" selection and click Create Project
     * From the newly created project's page, under "Get started by adding Firebase to your app", select iOS
     * Enter an unique iOS Bundle ID (org.sigcse.mlkitworkshop) and click "Register App"
     * Download the GoogleService-info.plist file and click "Next"
