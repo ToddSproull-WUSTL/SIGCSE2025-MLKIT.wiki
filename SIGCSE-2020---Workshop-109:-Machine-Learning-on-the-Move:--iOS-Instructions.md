@@ -103,4 +103,92 @@ Find the method named imageLabeler and replace it with the code below.
 # ML Kit Exercise 3 - Face Recognition
 
 
+ First, create the faceDetectorOption and facedetector variables at the top of the ViewController.
+
+```
+//Step 3 - Configure Face Detection options
+    private lazy var faceDetectorOption: VisionFaceDetectorOptions = {
+       let option = VisionFaceDetectorOptions()
+       option.contourMode = .all
+       option.performanceMode = .accurate
+       option.landmarkMode = .all
+       option.classificationMode = .all
+       return option
+     }()
+       
+    private lazy var faceDetector = vision.faceDetector(options: faceDetectorOption)
+
  
+```
+Next, find the method named faceRecognition and replace it with the code below.
+
+```
+     @IBAction func faceRecognition(_ sender: Any) {
+        theSpinner.startAnimating()
+        let image = VisionImage(image: theImage.image!)
+             
+        faceDetector.process(image) { faces, error in
+            guard error == nil, let faces = faces, !faces.isEmpty else {
+                 print("no faces detected")
+                 self.theLog.text += "No faces detected" + "\n"
+                 self.theSpinner.stopAnimating()
+                 return
+            }
+
+            print("found faces")
+            
+            //Create transform for image
+            let transform = self.transformMatrix()
+                
+            for face in faces {
+
+                let transformedRect = face.frame.applying(transform)
+            
+                //Place green rectangle around face
+                UIUtilities.addRectangle(transformedRect,to: self.theImage, color: UIColor.green)
+
+                  // If landmark detection was enabled (mouth, ears, eyes, cheeks, and
+                 // nose available):
+                if let leftEye = face.landmark(ofType: .leftEye) {
+                    let leftEyePosition = leftEye.position
+                    self.theLog.text += "left eye located at \(leftEyePosition)" + "\n"
+                }
+                if let rightEye = face.landmark(ofType: .rightEye) {
+                    let rightEyePosition = rightEye.position
+                    self.theLog.text += "right eye located at \(rightEyePosition)" + "\n"
+                }
+
+        
+                 // If contour detection was enabled:
+                if let leftEyeContour = face.contour(ofType: .leftEye) {
+                    for point in leftEyeContour.points {
+                        self.drawPoint(point, in: .cyan, transform: transform)
+                    }
+                }
+                if let rightEyeContour = face.contour(ofType: .rightEye) {
+                    for point in rightEyeContour.points {
+                        self.drawPoint(point, in: .blue, transform: transform)
+                    }
+                }
+
+                if face.hasSmilingProbability {
+                    let smileProb = face.smilingProbability
+                        self.theLog.text += "smiling probability is \(smileProb)" + "\n"
+                    }
+            
+                    //Done processing, stop the spinner
+                    self.theSpinner.stopAnimating()
+                
+            }  //end for face in faces
+        }  //end faceDetector.process
+        
+        
+     } 
+```
+
+We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle method and pass in a string containing the name of the image to place on top of the detected face. Below is an example using the smile image which is included in your project's assets.
+
+```
+   UIUtilities.addImage(transformedRect, to: self.theImage, filename: "smile")
+```
+
