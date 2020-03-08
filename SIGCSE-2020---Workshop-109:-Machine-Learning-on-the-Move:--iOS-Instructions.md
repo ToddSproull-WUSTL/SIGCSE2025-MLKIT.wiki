@@ -69,14 +69,14 @@ Find the empty method textRecognition and replace it with the code below:
  
 ```   
 
-# ML Kit Exercise 2 - Object Detection
+# ML Kit Exercise 2 - Image Labeling
 
-The next exercise will demonstrate how to use Object Detection in ML Kit.
+The next exercise will demonstrate how to use Image Labeling in ML Kit.
 
-Find the method named objectDetection and replace it with the code below.
+Find the method named imageLabeler and replace it with the code below.
 
 ```
-     @IBAction func objectDetection(_ sender: Any) {
+     @IBAction func imageLabeler(_ sender: Any) {
         theSpinner.startAnimating()
         let labeler = Vision.vision().onDeviceImageLabeler()
          let image = VisionImage(image: theImage.image!)
