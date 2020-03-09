@@ -13,6 +13,7 @@ iOS Workshop Instructions
     * From the newly created project's page, under "Get started by adding Firebase to your app", select iOS
     * Enter a unique iOS Bundle ID (for example org.sigcse.mlkitworkshopYourNameHere) and click "Register App"
     * Download the GoogleService-info.plist file and click "Next"
+    * Drag the GoogleService-info.plist file into your Xcode Project, below the ViewController.swift file
     * Follow the instructions below for running the pod commands from the terminal and click "Next"
         * Open up the terminal and navigate to the directory containing your Xcode project
         * Run the command ```pod init```
@@ -23,7 +24,10 @@ iOS Workshop Instructions
   pod 'Firebase/MLVisionFaceModel'
   pod 'Firebase/MLVisionLabelModel'
 ``` 
-* Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace (not the .xcdoeproj file) and launch the simulator again
+* After saving the Podfile, run ```pod install```
+* Add the initialization code specified in step four (you need to add the command  ```import Firebase``` and the command  ```FirebaseApp.configure()``` to your AppDelegate.swift file.
+* Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace.
+* Import Firebase in the ViewController.swift file 
 
 
 
@@ -37,7 +41,7 @@ Declare an instance of the Vision object at the top of the ViewController class 
     private lazy var vision = Vision.vision()
 ```
 
-Find the empty method textRecognition and replace it with the code below:
+Find the empty method textRecognition and replace it with the code below and test out text recognition in the simulator.
 
 ```
      @IBAction func textRecognition(_ sender: Any) {
