@@ -192,7 +192,7 @@ Next, find the method named faceRecognition and replace it with the code below.
      } 
 ```
 
-Finally, we need to add a few helper functions to our project. Add the following methods to your project.
+Finally, we need to add a few helper functions to our project. Add the following methods right below the faceRecognition method.
 
 ```
    
