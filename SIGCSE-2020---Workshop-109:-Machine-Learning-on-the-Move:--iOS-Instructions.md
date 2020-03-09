@@ -33,7 +33,6 @@ The first example we will introduce is text recognition using ML Kit.
 Declare an instance of the Vision object at the top of the ViewController class right below the spinner object.
 
 ```
-//Steps 1 and 2 - Text and Object Detection Vision instance
     private lazy var vision = Vision.vision()
 ```
 
@@ -90,7 +89,7 @@ Find the method named imageLabeler and replace it with the code below.
             labeler.process(image) { labels, error in
                 guard error == nil, let labels = labels else { return }
 
-                print("found stuff")
+                print("found images to label")
                 // Task succeeded.
                 // ...
                 for label in labels {
@@ -192,6 +191,26 @@ Next, find the method named faceRecognition and replace it with the code below.
         
      } 
 ```
+
+Finally, we need to add a few helper functions to our project. Add the following methods to your project.
+
+```
+   
+    private func pointFrom(_ visionPoint: VisionPoint) -> CGPoint {
+       return CGPoint(x: CGFloat(visionPoint.x.floatValue), y: CGFloat(visionPoint.y.floatValue))
+     }
+
+     
+     private func drawPoint(_ point: VisionPoint, in color: UIColor, transform: CGAffineTransform) {
+        let transformedPoint = pointFrom(point).applying(transform);
+         //print("transformedPoint is \(transformedPoint)")
+        UIUtilities.addCircle(atPoint: transformedPoint,
+                              to: theImage,
+                              color: color,
+                              radius: Constants.smallDotRadius)
+      }
+```
+
 
 We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle method and pass in a string containing the name of the image to place on top of the detected face. Below is an example using the smile image which is included in your project's assets.
 
