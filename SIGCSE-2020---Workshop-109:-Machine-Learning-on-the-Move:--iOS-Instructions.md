@@ -114,10 +114,10 @@ Find the method named imageLabeler and replace it with the code below.
 # ML Kit Exercise 3 - Face Recognition
 
 
- First, create the faceDetectorOption and facedetector variables at the top of the ViewController.
+ First, paste the faceDetectorOption and facedetector variables below near the top of the ViewController.swift file (at line 21).
 
 ```
-//Step 3 - Configure Face Detection options
+//Example 3 - Configure Face Detection options
     private lazy var faceDetectorOption: VisionFaceDetectorOptions = {
        let option = VisionFaceDetectorOptions()
        option.contourMode = .all
