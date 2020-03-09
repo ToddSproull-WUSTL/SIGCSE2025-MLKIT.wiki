@@ -212,7 +212,7 @@ Finally, we need to add a few helper functions to our project. Add the following
 ```
 
 
-We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle method and pass in a string containing the name of the image to place on top of the detected face. Below is an example using the smile image which is included in your project's assets.
+We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle call inside of the faceRecognition method. Pass in to the method a string containing the name of the image to place on top of the detected face. Below is an example using the smile image which is included in your project's assets.
 
 ```
    UIUtilities.addImage(transformedRect, to: self.theImage, filename: "smile")
