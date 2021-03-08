@@ -24,9 +24,8 @@ iOS Workshop Instructions
   pod 'GoogleMLKit/ImageLabeling'
 ``` 
 * After saving the Podfile, run ```pod install```
-* Add the initialization code specified in step four (you need to add the command  ```import Firebase``` and the command  ```FirebaseApp.configure()``` to your AppDelegate.swift file.
+* Add the initialization code specified in step four (you need to add the command  ```import MLKit``` to your ViewController.swift file.
 * Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace.
-* Import Firebase in the ViewController.swift file 
 
 
 
@@ -34,48 +33,42 @@ iOS Workshop Instructions
  
 The first example we will introduce is text recognition using ML Kit.
 
-Declare an instance of the Vision object at the top of the ViewController class right below the spinner object.
+
+Find the empty method textRecognition, replace it with the code below and test out text recognition in the simulator.
 
 ```
-    private lazy var vision = Vision.vision()
-```
-
-Find the empty method textRecognition and replace it with the code below and test out text recognition in the simulator.
-
-```
-     @IBAction func textRecognition(_ sender: Any) {
-
-        //Start the spinner while begin the text recognition process
+    @IBAction func textRecognition(_ sender: Any) {
+        
+        //Start the spinner while beginning the text recognition process
         theSpinner.startAnimating()
         
-        let vision = Vision.vision()
-
-        let options = VisionCloudTextRecognizerOptions()
-        options.languageHints = ["en", "hi"]
-        
-        //   let textRecognizer = vision.cloudTextRecognizer(options: options)
-        let textRecognizer = vision.onDeviceTextRecognizer()
-        // Pass in the image for the text recognizer to work with
+        let textRecognizer = TextRecognizer.textRecognizer()
         let visionImage = VisionImage(image: theImage.image!)
-        
+       
+        //Pass in image and print all text blocks found
         textRecognizer.process(visionImage) { result, error in
             guard error == nil, let result = result else {
-                //If you did not find text, stop spinner return
-                    self.theSpinner.stopAnimating()
-                    return
+                self.theSpinner.stopAnimating()
+                return
             }
-            
-            //For each block of text found, output it to console and the app
-            //Then stop the spinner
+               
+            //For each block of text found, output it to the app
             for block in result.blocks {
                 let blockText = block.text
                 print(blockText)
                 self.theLog.text += "\(blockText)" + "\n"
             }
-                self.theSpinner.stopAnimating()
-         }
-     }
- 
+            
+            if(result.blocks.count < 1){
+               self.theLog.text += "No text found" + "\n"
+            }
+            //Stop the spinner
+               self.theSpinner.stopAnimating()
+       } //end textRecognizer Process
+        
+    }
+
+
 ```   
 
 # ML Kit Exercise 2 - Image Labeling
@@ -85,54 +78,48 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named imageLabeler and replace it with the code below.
 
 ```
-     @IBAction func imageLabeler(_ sender: Any) {
+
+    @IBAction func imageLabelling(_ sender: Any) {
+        
+        
         theSpinner.startAnimating()
-        let labeler = Vision.vision().onDeviceImageLabeler()
-         let image = VisionImage(image: theImage.image!)
-
-            labeler.process(image) { labels, error in
-                guard error == nil, let labels = labels else { return }
-
-                print("found images to label")
-                // Task succeeded.
-                // ...
-                for label in labels {
-                    let labelText = label.text
-                    let confidence = label.confidence!
-                    
-                    print("\(labelText), \(confidence)")
-                    self.theLog.text += "\(labelText), \(confidence)" + "\n"
-                    
+        
+        //Initial VisionImage object
+        let image = VisionImage(image: theImage.image!)
+        
+        //Set confidence option to 0.7
+        let options = ImageLabelerOptions()
+        options.confidenceThreshold = 0.7
+        
+        //Instantiate ImageLabeler with options
+        let labeler = ImageLabeler.imageLabeler(options: options)
+        
+        //Process image in labeler
+        labeler.process(image) { labels, error in
+            guard error == nil, let labels = labels else { return }
+            
+            //Iterate through all labels and display them in app
+            for label in labels {
+                let labelText = label.text
+                let confidence = label.confidence
+                print("\(labelText), \(confidence)")
+                self.theLog.text += "\(labelText), \(confidence)" + "\n"
                     self.theSpinner.stopAnimating()
                 }
-                
             }
-     }
+    }
+
+
 ```
 
 # ML Kit Exercise 3 - Face Recognition
 
-
- First, paste the faceDetectorOption and facedetector variables below near the top of the ViewController.swift file (at line 21).
-
-```
-//Example 3 - Configure Face Detection options
-    private lazy var faceDetectorOption: VisionFaceDetectorOptions = {
-       let option = VisionFaceDetectorOptions()
-       option.contourMode = .all
-       option.performanceMode = .accurate
-       option.landmarkMode = .all
-       option.classificationMode = .all
-       return option
-     }()
-       
-    private lazy var faceDetector = vision.faceDetector(options: faceDetectorOption)
-
- 
-```
-Next, find the method named faceRecognition and replace it with the code below.
+ This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace it with the code below.
 
 ```
+
+
+
      @IBAction func faceRecognition(_ sender: Any) {
         theSpinner.startAnimating()
         let image = VisionImage(image: theImage.image!)
