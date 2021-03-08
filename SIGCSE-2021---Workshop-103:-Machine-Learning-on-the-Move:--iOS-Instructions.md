@@ -19,10 +19,9 @@ iOS Workshop Instructions
         * Run the command ```pod init```
         * Open up the Podfile and paste in the code below the line # Pods for MLKitWorkshop
 ```
-  pod 'Firebase/MLVision'
-  pod 'Firebase/MLVisionTextModel'
-  pod 'Firebase/MLVisionFaceModel'
-  pod 'Firebase/MLVisionLabelModel'
+  pod 'GoogleMLKit/FaceDetection'
+  pod 'GoogleMLKit/TextRecognition'
+  pod 'GoogleMLKit/ImageLabeling'
 ``` 
 * After saving the Podfile, run ```pod install```
 * Add the initialization code specified in step four (you need to add the command  ```import Firebase``` and the command  ```FirebaseApp.configure()``` to your AppDelegate.swift file.
