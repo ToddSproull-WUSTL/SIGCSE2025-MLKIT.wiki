@@ -18,18 +18,17 @@ Find the empty method `onText` and replace it with the code below:
 ```
      val bitmap = imageHolder.drawToBitmap()
 
-     val fbImage = FirebaseVisionImage.fromBitmap(bitmap)
+        val fbImage = InputImage.fromBitmap(bitmap, 0)
 
-     val detector = FirebaseVision.getInstance()
-         .onDeviceTextRecognizer
+        val recognizer = TextRecognition.getClient()
 
-     detector.processImage(fbImage)
-         .addOnSuccessListener { firebaseVisionText ->
-             toTextBox("Text Found", firebaseVisionText.text)
-         }
-         .addOnFailureListener {
-             toTextBox("Error", "Text recognition error")
-         }
+        recognizer.process(fbImage)
+            .addOnSuccessListener { visionText ->
+                toTextBox("Text Found", visionText.text)
+            }
+            .addOnFailureListener {
+                toTextBox("Error", "Text recognition error")
+            }
  
 ```   
 
