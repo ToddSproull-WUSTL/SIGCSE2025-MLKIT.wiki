@@ -221,3 +221,13 @@ We have added a utility function that allows you to place images over the detect
    UIUtilities.addImage(transformedRect, to: self.theImage, filename: "smile")
 ```
 
+
+# Adding your own images
+
+If you want to put your own images in the app to use with ML Kit, do the following:
+
+1. Place the image that you want to use in the "Assets.xcassets" folder. You should see the existing images there (0,1, 2, etc.).
+2. Rename your image to use the same convention as the others. Your image should be named "N" where N is the next integer in the sequence of pictures in the app (so the first image that you add would be called "5"). The extension doesn't really matter as long as it is a standard format like .jpg or .png.
+3. Update the `maxIndex` variable in the code to reflect the number of images that are now available.
+
+That's it! Try loading up some of your own images and running them through ML Kit. Do the outputs look as you expect?
