@@ -125,13 +125,13 @@ You'll notice that some of the labels that are suggested are not actually presen
 ML Kit does more than just locate features, it can also report the location of them. It can be useful to annotate the images with information retrieved from ML Kit to see exactly what is going on. A function `drawBox` has been provided to you that can be used to add labeled boxes to the images. Try using them to do the following:
 
 * Draw boxes around faces. The bounding box for faces has already been provided to you, so this should be straightforward.
-* Draw boxes around the pieces of text that were found. You'll have to use the [FirebaseVisionText API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/text/FirebaseVisionText) to locate how the position information can be retrieved from ML Kit.
+* Draw boxes around the pieces of text that were found. You'll have to use the [Text API](https://developers.google.com/android/reference/com/google/mlkit/vision/text/Text) to locate how the position information can be retrieved from ML Kit.
 
 # Annotating facial contours
 
 The facial recognition library within ML Kit provides a lot of detail about faces that have been recognized. One of the things that it can report is facial contours, like the outlines of eyes, lips, etc.
 
-Using the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) and the [FirebaseVisionFaceContour API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFaceContour) extract some of the facial contours and annotate the image with them. You can use the provided `drawLine` function to assist you with this process. Feel free to experiment with different colors as you see fit.
+Using the [Face API](https://developers.google.com/android/reference/com/google/mlkit/vision/face/Face) and the [FaceContour API](https://developers.google.com/android/reference/com/google/mlkit/vision/face/FaceContour) extract some of the facial contours and annotate the image with them. You can use the provided `drawLine` function to assist you with this process. Feel free to experiment with different colors as you see fit.
 
 Would it be possible to use these contours to recognize if two images contained the same person? What else might these contours be used for? Discuss with your neighbors.
 
@@ -139,7 +139,7 @@ Would it be possible to use these contours to recognize if two images contained 
 
 The facial recognition library also provides information about facial landmarks, such as the location of the nose, eyes, ears, etc. We can use this information to impose images on top of these features to create our own image filter!
 
-Use the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) and the [FirebaseVisionFaceLandmark API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFaceLandmark) to extract data about the location of various facial landmarks. Then, use the provided `addImage` function to place the image of your choice on top of these landmarks to create your filter.
+Use the [Face API](https://developers.google.com/android/reference/com/google/mlkit/vision/face/Face) and the [FaceLandmark API](https://developers.google.com/android/reference/com/google/mlkit/vision/face/FaceLandmark) to extract data about the location of various facial landmarks. Then, use the provided `addImage` function to place the image of your choice on top of these landmarks to create your filter.
 
 Some hints:
 
@@ -150,7 +150,7 @@ Some hints:
 
 For additional fun you can use facial classification to apply different filters based on the state of the face being modified. For example, you could apply one filter if the face is smiling and another filter if it is not.
 
-Use the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) to access the classification information and update your filters accordingly!
+Use the [Face API](https://developers.google.com/android/reference/com/google/mlkit/vision/face/Face) to access the classification information and update your filters accordingly!
 
 # Using the camera
 
