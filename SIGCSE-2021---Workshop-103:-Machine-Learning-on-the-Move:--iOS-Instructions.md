@@ -237,3 +237,12 @@ That's it! Try loading up some of your own images and running them through ML Ki
 
 You'll notice that some of the labels that are suggested are not actually present in the images. What is a good confidence cutoff for these labels? Would it be the same for each image? Experiment with these values and talk to your neighbors to determine what works. Write code in the `onLabel` function that will omit labels below the confidence threshold that you have chosen to see the results.
 
+
+# Annotating images with boxes
+
+ML Kit does more than just locate features, it can also report the location of them. It can be useful to annotate the images with information retrieved from ML Kit to see exactly what is going on. A function `drawBox` has been provided to you that can be used to add labeled boxes to the images. Try using them to do the following:
+
+* Draw boxes around faces. The bounding box for faces has already been provided to you, so this should be straightforward.
+* Draw boxes around the pieces of text that were found. You'll have to use the [FirebaseVisionText API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/text/FirebaseVisionText) to locate how the position information can be retrieved from ML Kit.
+
+
