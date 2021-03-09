@@ -5,7 +5,7 @@ iOS Workshop Instructions
     * CocoaPods
     * [Firebase Account](https://firebase.google.com/)
 
-* Download the [iOS ML Kit Template Application](files/hello.txt)
+* Download the [iOS ML Kit Template Application](files/hello.txt "Instructions")
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
 * Open up the [Firebase console](https://console.firebase.google.com/) and create a new project
     * Enter a project name and click continue
