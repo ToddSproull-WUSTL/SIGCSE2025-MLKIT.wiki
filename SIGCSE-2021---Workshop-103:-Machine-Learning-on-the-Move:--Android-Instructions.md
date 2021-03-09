@@ -18,16 +18,17 @@ Find the empty method `onText` and replace it with the code below:
 ```
      val bitmap = imageHolder.drawToBitmap()
 
-        val fbImage = InputImage.fromBitmap(bitmap, 0)
+        val image = InputImage.fromBitmap(bitmap, 0)
 
         val recognizer = TextRecognition.getClient()
 
-        recognizer.process(fbImage)
+        recognizer.process(image)
             .addOnSuccessListener { visionText ->
                 toTextBox("Text Found", visionText.text)
             }
             .addOnFailureListener {
                 toTextBox("Error", "Text recognition error")
+                toTextBox("Error", it)
             }
  
 ```   
@@ -41,25 +42,24 @@ Find the method named `onLabel` and replace it with the code below.
 ```
      val bitmap = imageHolder.drawToBitmap()
 
-     val fbImage = FirebaseVisionImage.fromBitmap(bitmap)
+        val image = InputImage.fromBitmap(bitmap, 0)
 
-     val labeler = FirebaseVision.getInstance()
-         .onDeviceImageLabeler
+        val labeler = ImageLabeling.getClient(ImageLabelerOptions.DEFAULT_OPTIONS)
 
-     labeler.processImage(fbImage)
-         .addOnSuccessListener { labels ->
-             for (label in labels) {
-                 val text = label.text
-                 val entityId = label.entityId
-                 val confidence = label.confidence
-                 toTextBox("Item", text)
-                 toTextBox("ID", entityId)
-                 toTextBox("Confidence", confidence)
-             }
-         }
-         .addOnFailureListener {
-             toTextBox("Error", "Image label error")
-         }
+        labeler.process(image)
+            .addOnSuccessListener { labels ->
+                for (label in labels) {
+                    val text = label.text
+                    val index = label.index
+                    val confidence = label.confidence
+                    toTextBox("Item", text)
+                    toTextBox("Index", index)
+                    toTextBox("Confidence", confidence)
+                }
+            }
+            .addOnFailureListener {
+                toTextBox("Error", "Image label error")
+            }
 ```
 
 # ML Kit Exercise 3 - Face Recognition
@@ -74,31 +74,37 @@ Find the method named `onFace` and replace it with the code below.
     val fbImage = FirebaseVisionImage.fromBitmap(bitmap)
 
     val options = FirebaseVisionFaceDetectorOptions.Builder()
-        .setPerformanceMode(FirebaseVisionFaceDetectorOptions.ACCURATE)
-        .setLandmarkMode(FirebaseVisionFaceDetectorOptions.ALL_LANDMARKS)
-        .setClassificationMode(FirebaseVisionFaceDetectorOptions.ALL_CLASSIFICATIONS)
-        .setContourMode(FirebaseVisionFaceDetectorOptions.ALL_CONTOURS)
-        .build()
+    val bitmap = imageHolder.drawToBitmap()
 
-    val detector = FirebaseVision.getInstance().getVisionFaceDetector(options)
+        val image = InputImage.fromBitmap(bitmap, 0)
 
-    detector.detectInImage(fbImage)
-        .addOnSuccessListener { faces ->
-            for(face in faces) {
-                val bounds = face.boundingBox
-                val rotY = face.headEulerAngleY // Head is rotated to the right rotY degrees
-                val rotZ = face.headEulerAngleZ // Head is tilted sideways rotZ degrees
+        val options = FaceDetectorOptions.Builder()
+            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+            .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
+            .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
+            .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
+            .build()
 
-                toTextBox("Bounds", bounds)
-                toTextBox("Angle Y", rotY)
-                toTextBox("Angle Z", rotZ)
+        val detector = FaceDetection.getClient(options)
 
-                  
+
+        detector.process(image)
+            .addOnSuccessListener { faces ->
+                for(face in faces) {
+                    val bounds = face.boundingBox
+                    val rotY = face.headEulerAngleY // Head is rotated to the right rotY degrees
+                    val rotZ = face.headEulerAngleZ // Head is tilted sideways rotZ degrees
+
+                    toTextBox("Bounds", bounds)
+                    toTextBox("Angle Y", rotY)
+                    toTextBox("Angle Z", rotZ)
+
+
+                }
             }
-        }
-        .addOnFailureListener {
-            toTextBox("Error", "Face detection error")
-        }
+            .addOnFailureListener {
+                toTextBox("Error", "Face detection error")
+            }
 ```
 
 # Adding your own images
