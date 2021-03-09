@@ -2,8 +2,7 @@ iOS Workshop Instructions
 
 * Before we get started, please make sure you have the following software installed 
     * Xcode 12.3 or later
-    * CocoaPods
-    * [Firebase Account](https://firebase.google.com/)
+    * CocoaPods 1.10 or later
 
 * Download the [iOS ML Kit Template Application](https://research.engineering.wustl.edu/~todd/iOSMLKitDemo.zip "Instructions")
 
