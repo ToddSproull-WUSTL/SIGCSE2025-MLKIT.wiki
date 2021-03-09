@@ -192,7 +192,7 @@ Finally, we need to add a few helper functions to our project. Add the following
 ```
    
     private func pointFrom(_ visionPoint: VisionPoint) -> CGPoint {
-       return CGPoint(x: CGFloat(visionPoint.x.floatValue), y: CGFloat(visionPoint.y.floatValue))
+       return CGPoint(x: CGFloat(visionPoint.x), y: CGFloat(visionPoint.y))
      }
 
      
