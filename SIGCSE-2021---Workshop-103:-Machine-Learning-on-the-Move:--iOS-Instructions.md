@@ -231,3 +231,9 @@ If you want to put your own images in the app to use with ML Kit, do the followi
 3. Update the `maxIndex` variable in the code to reflect the number of images that are now available.
 
 That's it! Try loading up some of your own images and running them through ML Kit. Do the outputs look as you expect?
+
+
+# Labeling confidence
+
+You'll notice that some of the labels that are suggested are not actually present in the images. What is a good confidence cutoff for these labels? Would it be the same for each image? Experiment with these values and talk to your neighbors to determine what works. Write code in the `onLabel` function that will omit labels below the confidence threshold that you have chosen to see the results.
+
