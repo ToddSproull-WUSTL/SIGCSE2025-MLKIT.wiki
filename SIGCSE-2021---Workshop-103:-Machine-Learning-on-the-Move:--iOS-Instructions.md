@@ -7,17 +7,9 @@ iOS Workshop Instructions
 * Download the [iOS ML Kit Template Application](https://research.engineering.wustl.edu/~todd/iOSMLKitDemo.zip "Instructions")
 
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
-* Open up the [Firebase console](https://console.firebase.google.com/) and create a new project
-    * Enter a project name and click continue
-    * Disable the "Enable Google Analytics for this project" selection and click Create Project
-    * From the newly created project's page, under "Get started by adding Firebase to your app", select iOS
-    * Enter a unique iOS Bundle ID (for example org.sigcse.mlkitworkshopYourNameHere) and click "Register App"
-    * Download the GoogleService-info.plist file and click "Next"
-    * Drag the GoogleService-info.plist file into your Xcode Project, below the ViewController.swift file
-    * Follow the instructions below for running the pod commands from the terminal and click "Next"
-        * Open up the terminal and navigate to the directory containing your Xcode project
-        * Run the command ```pod init```
-        * Open up the Podfile and paste in the code below the line # Pods for MLKitWorkshop
+* Open up the terminal and navigate to the directory containing your Xcode project
+* Run the command ```pod init```
+* Open up the Podfile and paste in the code below the line # Pods for MLKitWorkshop
 ```
   pod 'GoogleMLKit/FaceDetection'
   pod 'GoogleMLKit/TextRecognition'
