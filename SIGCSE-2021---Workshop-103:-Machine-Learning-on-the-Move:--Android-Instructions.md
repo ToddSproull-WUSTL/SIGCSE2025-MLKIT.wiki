@@ -125,14 +125,14 @@ You'll notice that some of the labels that are suggested are not actually presen
 
 # Annotating images with boxes
 
-ML Kit does more than just locate features, it can also report the location of them. It can be useful to annotate the images with information retrieved from ML Kit to see exactly what is going on. A function `drawBox` has been provided to you that can be used to add labelled boxes to the images. Try using them to do the following:
+ML Kit does more than just locate features, it can also report the location of them. It can be useful to annotate the images with information retrieved from ML Kit to see exactly what is going on. A function `drawBox` has been provided to you that can be used to add labeled boxes to the images. Try using them to do the following:
 
 * Draw boxes around faces. The bounding box for faces has already been provided to you, so this should be straightforward.
 * Draw boxes around the pieces of text that were found. You'll have to use the [FirebaseVisionText API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/text/FirebaseVisionText) to locate how the position information can be retrieved from ML Kit.
 
 # Annotating facial contours
 
-The facial recognition library within ML Kit provides a lot of detail about faces that have been recognized. One of the things that it can report are facial contours, like the outlines of eyes, lips, etc.
+The facial recognition library within ML Kit provides a lot of detail about faces that have been recognized. One of the things that it can report is facial contours, like the outlines of eyes, lips, etc.
 
 Using the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) and the [FirebaseVisionFaceContour API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFaceContour) extract some of the facial contours and annotate the image with them. You can use the provided `drawLine` function to assist you with this process. Feel free to experiment with different colors as you see fit.
 
