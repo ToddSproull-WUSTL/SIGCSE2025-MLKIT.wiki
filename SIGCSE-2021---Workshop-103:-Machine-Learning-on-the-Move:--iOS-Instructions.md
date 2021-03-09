@@ -1,7 +1,7 @@
 iOS Workshop Instructions
 
 * Before we get started, please make sure you have the following software installed 
-    * Xcode 11.3 or later
+    * Xcode 12.3 or later
     * CocoaPods
     * [Firebase Account](https://firebase.google.com/)
 
