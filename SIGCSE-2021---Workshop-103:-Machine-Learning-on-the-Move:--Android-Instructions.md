@@ -5,7 +5,7 @@ iOS Workshop Instructions
     * [Firebase Account](https://firebase.google.com/)
 
 * Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Import from Version Control..." option on the Android Studio home screen. Don't worry if the app has some errors, those will be taken care of once Firebase is properly set up.
-* If you don't already have a virtual device set up, you will need to make one. This can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 2 phone with Android API 28 (Pie) is recommended. You may have to download the AndroidOS image to complete this process.
+* Android Studio now comes with a Virtual Device pre-installed, which should work for this exercise. If you need to set up a virtual device, this can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 3 phone with Android API 30 is recommended. You may have to download the AndroidOS image to complete this process.
 * Open up the [Firebase console](https://console.firebase.google.com/) and create a new project
     * Enter a project name and click continue
     * Disable the "Enable Google Analytics for this project" selection and click Create Project
