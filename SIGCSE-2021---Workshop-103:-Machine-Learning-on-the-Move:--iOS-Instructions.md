@@ -246,3 +246,10 @@ ML Kit does more than just locate features, it can also report the location of t
 * Draw boxes around the pieces of text that were found. You'll have to use the [FirebaseVisionText API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/text/FirebaseVisionText) to locate how the position information can be retrieved from ML Kit.
 
 
+# Annotating facial contours
+
+The facial recognition library within ML Kit provides a lot of detail about faces that have been recognized. One of the things that it can report is facial contours, like the outlines of eyes, lips, etc.
+
+Using the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) and the [FirebaseVisionFaceContour API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFaceContour) extract some of the facial contours and annotate the image with them. You can use the provided `drawLine` function to assist you with this process. Feel free to experiment with different colors as you see fit.
+
+Would it be possible to use these contours to recognize if two images contained the same person? What else might these contours be used for? Discuss with your neighbors.
