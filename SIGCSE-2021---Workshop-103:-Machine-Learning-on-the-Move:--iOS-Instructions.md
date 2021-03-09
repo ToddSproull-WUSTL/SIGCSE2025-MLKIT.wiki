@@ -9,7 +9,7 @@ iOS Workshop Instructions
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
 * Open up the terminal and navigate to the directory containing your Xcode project
 * Run the command ```pod init```
-* Open up the Podfile and paste in the code below the line # Pods for MLKitWorkshop
+* Open up the Podfile and paste in the code below the line # Pods for MLKitDemo
 ```
   pod 'GoogleMLKit/FaceDetection'
   pod 'GoogleMLKit/TextRecognition'
