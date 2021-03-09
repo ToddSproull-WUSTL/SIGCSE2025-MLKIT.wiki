@@ -117,70 +117,82 @@ Find the method named imageLabeler and replace it with the code below.
  This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace it with the code below.
 
 ```
+    @IBAction func faceRecognition(_ sender: Any) {
+       theSpinner.startAnimating()
 
-
-
-     @IBAction func faceRecognition(_ sender: Any) {
-        theSpinner.startAnimating()
+        
+        //Setup the FaceDetector Options
+        let options = FaceDetectorOptions()
+        options.landmarkMode = .all
+        options.classificationMode = .all
+        options.performanceMode = .accurate
+        options.contourMode = .all
+        
+        //Instantiate FaceDetector
+        let faceDetector = FaceDetector.faceDetector(options: options)
+        
+        //Instantiate VisionImage for faceDetector
         let image = VisionImage(image: theImage.image!)
              
+        //Process image
         faceDetector.process(image) { faces, error in
             guard error == nil, let faces = faces, !faces.isEmpty else {
-                 print("no faces detected")
                  self.theLog.text += "No faces detected" + "\n"
                  self.theSpinner.stopAnimating()
                  return
             }
-
-            print("found faces")
             
-            //Create transform for image
             let transform = self.transformMatrix()
-                
-            for face in faces {
 
-                let transformedRect = face.frame.applying(transform)
+        
+           for face in faces {
+
+               let transformedRect = face.frame.applying(transform)
+           
+               //Place green rectangle around face
+               UIUtilities.addRectangle(transformedRect,to: self.theImage, color: UIColor.green)
+
+                 // If landmark detection was enabled (mouth, ears, eyes, cheeks, and
+                // nose available):
+               if let leftEye = face.landmark(ofType: .leftEye) {
+                   let leftEyePosition = leftEye.position
+                   self.theLog.text += "left eye located at \(leftEyePosition)" + "\n"
+               }
+               if let rightEye = face.landmark(ofType: .rightEye) {
+                   let rightEyePosition = rightEye.position
+                   self.theLog.text += "right eye located at \(rightEyePosition)" + "\n"
+               }
+
+       
+                // If contour detection was enabled:
+               if let leftEyeContour = face.contour(ofType: .leftEye) {
+                   for point in leftEyeContour.points {
+                    self.drawPoint(point, in: .red, transform: transform)
+                  }
+               }
             
-                //Place green rectangle around face
-                UIUtilities.addRectangle(transformedRect,to: self.theImage, color: UIColor.green)
-
-                  // If landmark detection was enabled (mouth, ears, eyes, cheeks, and
-                 // nose available):
-                if let leftEye = face.landmark(ofType: .leftEye) {
-                    let leftEyePosition = leftEye.position
-                    self.theLog.text += "left eye located at \(leftEyePosition)" + "\n"
-                }
-                if let rightEye = face.landmark(ofType: .rightEye) {
-                    let rightEyePosition = rightEye.position
-                    self.theLog.text += "right eye located at \(rightEyePosition)" + "\n"
-                }
-
-        
-                 // If contour detection was enabled:
-                if let leftEyeContour = face.contour(ofType: .leftEye) {
-                    for point in leftEyeContour.points {
-                        self.drawPoint(point, in: .cyan, transform: transform)
-                    }
-                }
-                if let rightEyeContour = face.contour(ofType: .rightEye) {
-                    for point in rightEyeContour.points {
-                        self.drawPoint(point, in: .blue, transform: transform)
-                    }
-                }
-
-                if face.hasSmilingProbability {
-                    let smileProb = face.smilingProbability
-                        self.theLog.text += "smiling probability is \(smileProb)" + "\n"
-                    }
             
-                    //Done processing, stop the spinner
-                    self.theSpinner.stopAnimating()
-                
-            }  //end for face in faces
-        }  //end faceDetector.process
-        
-        
-     } 
+               if let rightEyeContour = face.contour(ofType: .rightEye) {
+                   for point in rightEyeContour.points {
+                       self.drawPoint(point, in: .blue, transform: transform)
+                   }
+               }
+
+               if face.hasSmilingProbability {
+                   let smileProb = face.smilingProbability
+                       self.theLog.text += "smiling probability is \(smileProb)" + "\n"
+                   }
+            
+             //Done processing, stop the spinner
+             self.theSpinner.stopAnimating()
+               
+           }  //end for face in faces
+       }  //end faceDetector.process
+       
+       
+    }
+    
+
 ```
 
 Finally, we need to add a few helper functions to our project. Add the following methods right below the faceRecognition method.
