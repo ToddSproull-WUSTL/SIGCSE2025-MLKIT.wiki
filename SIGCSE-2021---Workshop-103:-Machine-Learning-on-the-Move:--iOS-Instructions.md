@@ -16,10 +16,10 @@ iOS Workshop Instructions
   pod 'GoogleMLKit/ImageLabeling'
 ``` 
 * After saving the Podfile, run ```pod install```
-* Add the initialization code specified in step four (you need to add the command  ```import MLKit``` to your ViewController.swift file.
+
 * Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace.
 
-
+* Add the code  ```import MLKit``` to your ViewController.swift file, right below the line ```import UIKit``` (line 9)
 
 # ML Kit Exercise 1 - Text Recognition
  
