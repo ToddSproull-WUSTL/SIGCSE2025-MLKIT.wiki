@@ -60,7 +60,7 @@ Find the method textRecognition, replace the contents of that method with the co
 
        } //end textRecognizer Process
         
-    } // END OF FUNCTION, DO NOT COPY THIS LINE
+    } //END OF FUNCTION, DO NOT COPY THIS LINE
 
 
 ```   
