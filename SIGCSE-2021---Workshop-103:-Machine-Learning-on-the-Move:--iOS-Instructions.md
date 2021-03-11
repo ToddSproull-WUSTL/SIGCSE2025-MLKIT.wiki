@@ -33,7 +33,7 @@ Find the empty method textRecognition, replace it with the code below and test o
         
         //Start the spinner while beginning the text recognition process
         theSpinner.startAnimating()
-        
+
         let textRecognizer = TextRecognizer.textRecognizer()
         let visionImage = VisionImage(image: theImage.image!)
        
@@ -43,7 +43,8 @@ Find the empty method textRecognition, replace it with the code below and test o
                 self.theSpinner.stopAnimating()
                 return
             }
-               
+
+
             //For each block of text found, output it to the app
             for block in result.blocks {
                 let blockText = block.text
@@ -55,7 +56,8 @@ Find the empty method textRecognition, replace it with the code below and test o
                self.theLog.text += "No text found" + "\n"
             }
             //Stop the spinner
-               self.theSpinner.stopAnimating()
+            self.theSpinner.stopAnimating()
+
        } //end textRecognizer Process
         
     }
@@ -73,9 +75,8 @@ Find the method named imageLabeler and replace it with the code below.
 
     @IBAction func imageLabelling(_ sender: Any) {
         
-        
         theSpinner.startAnimating()
-        
+
         //Initial VisionImage object
         let image = VisionImage(image: theImage.image!)
         
@@ -89,7 +90,7 @@ Find the method named imageLabeler and replace it with the code below.
         //Process image in labeler
         labeler.process(image) { labels, error in
             guard error == nil, let labels = labels else { return }
-            
+        
             //Iterate through all labels and display them in app
             for label in labels {
                 let labelText = label.text
@@ -134,7 +135,7 @@ Find the method named imageLabeler and replace it with the code below.
                  self.theSpinner.stopAnimating()
                  return
             }
-            theSpinner.startAnimating()
+            self.theSpinner.startAnimating()
 
             let transform = self.transformMatrix()
 
