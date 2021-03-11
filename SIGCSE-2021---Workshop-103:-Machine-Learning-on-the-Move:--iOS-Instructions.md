@@ -26,7 +26,7 @@ iOS Workshop Instructions
 The first example we will introduce is text recognition using ML Kit.
 
 
-Find the empty method textRecognition, replace it with the code below and test out text recognition in the simulator.
+Find the method textRecognition, replace the contents of that method with the code below. Next, test out text recognition in the simulator.
 
 ```
     @IBAction func textRecognition(_ sender: Any) {
@@ -60,7 +60,7 @@ Find the empty method textRecognition, replace it with the code below and test o
 
        } //end textRecognizer Process
         
-    }
+    } // END OF FUNCTION, DO NOT COPY THIS LINE
 
 
 ```   
@@ -69,11 +69,11 @@ Find the empty method textRecognition, replace it with the code below and test o
 
 The next exercise will demonstrate how to use Image Labeling in ML Kit.
 
-Find the method named imageLabeler and replace it with the code below.
+Find the method named imageLabeler and replace the contents of that function with the code below.
 
 ```
 
-    @IBAction func imageLabelling(_ sender: Any) {
+    @IBAction func imageLabeling(_ sender: Any) {
         
         theSpinner.startAnimating()
 
@@ -103,14 +103,14 @@ Find the method named imageLabeler and replace it with the code below.
                      self.theLog.text += "No objects labeled" + "\n"
                }
         }
-    }
+    } //END OF FUNCTION, DO NOT COPY THIS LINE
 
 
 ```
 
 # ML Kit Exercise 3 - Face Recognition
 
- This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace it with the code below.
+ This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace the contents of that functionwith the code below.
 
 ```
     @IBAction func faceRecognition(_ sender: Any) {
@@ -185,7 +185,7 @@ Find the method named imageLabeler and replace it with the code below.
        }  //end faceDetector.process
        
        
-    }
+    } //END OF FUNCTION, DO NOT COPY THIS LINE
     
 
 ```
