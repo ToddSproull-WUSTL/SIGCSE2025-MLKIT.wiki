@@ -206,10 +206,10 @@ Finally, we need to add a few helper functions to our project. Add the following
 ```
 
 
-We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle call inside of the faceRecognition method. Pass into the method a string containing the name of the image to place on top of the detected face. Below is an example using the "smile" image which is included in your project's assets. Also included is a mask image, see if you can place the mask on the person's face.  This will require some additional coding for the person to wear the mask properly. 
+We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle call inside of the faceRecognition method. Pass into the method a string containing the name of the image to place on top of the detected face. Below is an example using the "smiley" image which is included in your project's assets. Also included is a mask image, see if you can place the mask on the person's face.  This will require some additional coding for the person to wear the mask properly. 
 
 ```
-   UIUtilities.addImage(transformedRect, to: self.theImage, filename: "smile")
+   UIUtilities.addImage(transformedRect, to: self.theImage, filename: "smiley")
 ```
 
 
