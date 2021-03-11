@@ -99,7 +99,7 @@ Find the method named imageLabeler and replace it with the code below.
             }
             self.theSpinner.stopAnimating()
                if(labels.count < 1){
-                              self.theLog.text += "No objects labeled" + "\n"
+                     self.theLog.text += "No objects labeled" + "\n"
                }
         }
     }
@@ -113,8 +113,6 @@ Find the method named imageLabeler and replace it with the code below.
 
 ```
     @IBAction func faceRecognition(_ sender: Any) {
-       theSpinner.startAnimating()
-
         
         //Setup the FaceDetector Options
         let options = FaceDetectorOptions()
@@ -136,7 +134,8 @@ Find the method named imageLabeler and replace it with the code below.
                  self.theSpinner.stopAnimating()
                  return
             }
-            
+            theSpinner.startAnimating()
+
             let transform = self.transformMatrix()
 
         
@@ -176,12 +175,12 @@ Find the method named imageLabeler and replace it with the code below.
                if face.hasSmilingProbability {
                    let smileProb = face.smilingProbability
                        self.theLog.text += "smiling probability is \(smileProb)" + "\n"
-                   }
-            
-             //Done processing, stop the spinner
-             self.theSpinner.stopAnimating()
-               
+                   }               
            }  //end for face in faces
+
+          //Done processing, stop the spinner
+         self.theSpinner.stopAnimating()
+
        }  //end faceDetector.process
        
        
