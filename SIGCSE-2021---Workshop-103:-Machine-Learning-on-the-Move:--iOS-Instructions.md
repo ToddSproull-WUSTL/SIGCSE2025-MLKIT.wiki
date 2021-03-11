@@ -6,7 +6,7 @@ iOS Workshop Instructions
 
 * Clone the [iOS ML Kit Template Application](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
 
-* Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
+* Run the application in Xcode to make sure the app loads properly in the Xcode Simulator (select the iPhone 11 Pro)
 * Open up the terminal and navigate to the directory containing your Xcode project
 * Run the command ```pod init```
 * Open up the Podfile and paste in the code below the line # Pods for MLKitDemo
