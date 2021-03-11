@@ -17,7 +17,7 @@ iOS Workshop Instructions
 ``` 
 * After saving the Podfile, run ```pod install```
 
-* Open the Workshop app by clicking on the MLKitWorkshop.xcworkspace.
+* Open the ML Kit app by clicking on the MLKitWorkshop.xcworkspace.
 
 * Add the code  ```import MLKit``` to your ViewController.swift file, right below the line ```import UIKit``` (line 9)
 
