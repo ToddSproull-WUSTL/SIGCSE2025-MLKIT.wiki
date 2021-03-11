@@ -115,6 +115,9 @@ Find the method named imageLabeler and replace the contents of that function wit
 ```
     @IBAction func faceRecognition(_ sender: Any) {
         
+         theSpinner.startAnimating()
+
+
         //Setup the FaceDetector Options
         let options = FaceDetectorOptions()
         options.landmarkMode = .all
@@ -135,7 +138,6 @@ Find the method named imageLabeler and replace the contents of that function wit
                  self.theSpinner.stopAnimating()
                  return
             }
-            self.theSpinner.startAnimating()
 
             let transform = self.transformMatrix()
 
