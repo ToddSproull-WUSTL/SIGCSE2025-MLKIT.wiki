@@ -3,7 +3,7 @@ iOS Workshop Instructions
 * Before we get started, please make sure you have the following software installed 
     * [Android Studio](https://developer.android.com/studio)
 
-* Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Import from Version Control..." option on the Android Studio home screen. Don't worry if the app has some errors, those will be taken care of once Firebase is properly set up.
+* Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Import from Version Control..." option on the Android Studio home screen. When the app is loaded for the first time it will take a couple of minutes for the necessary libraries to be downloaded.
 * Android Studio now comes with a Virtual Device pre-installed, which should work for this exercise. If you need to set up a virtual device, this can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 3 phone with Android API 30 is recommended. You may have to download the AndroidOS image to complete this process.
 
 
