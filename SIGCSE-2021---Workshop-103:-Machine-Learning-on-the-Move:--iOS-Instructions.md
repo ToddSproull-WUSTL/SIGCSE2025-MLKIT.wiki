@@ -108,8 +108,7 @@ Find the method named imageLabeler and replace the contents of that function wit
  This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace the contents of that function with the code below.
 
 ```        
-         theSpinner.startAnimating()
-
+        theSpinner.startAnimating()
 
         //Setup the FaceDetector Options
         let options = FaceDetectorOptions()
