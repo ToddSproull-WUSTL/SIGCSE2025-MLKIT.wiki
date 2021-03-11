@@ -1,7 +1,7 @@
 iOS Workshop Instructions
 
 * Before we get started, please make sure you have the following software installed 
-    * [Xcode 12.3] (https://developer.apple.com/xcode/) or later
+    * [Xcode 12.3](https://developer.apple.com/xcode/) or later
     * [CocoaPods 1.10](https://cocoapods.org/) or later 
 
 * Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS.git "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
