@@ -4,7 +4,7 @@ iOS Workshop Instructions
     * [Xcode 12.3] (https://developer.apple.com/xcode/) or later
     * [CocoaPods 1.10](https://cocoapods.org/) or later 
 
-* Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
+* Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS.git "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
 
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator (select the iPhone 12 Pro)
 * Close Xcode
