@@ -206,7 +206,7 @@ Finally, we need to add a few helper functions to our project. Add the following
 ```
 
 
-We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle call inside of the faceRecognition method. Pass into the method a string containing the name of the image to place on top of the detected face. Below is an example using the "smile" image which is included in your project's assets.
+We have added a utility function that allows you to place images over the detected face. To use it, place the method call below the UIUtilities.addRectangle call inside of the faceRecognition method. Pass into the method a string containing the name of the image to place on top of the detected face. Below is an example using the "smile" image which is included in your project's assets. Also included is a mask image, see if you can place the mask on the person's face.  This will require some additional coding for the person to wear the mask properly. 
 
 ```
    UIUtilities.addImage(transformedRect, to: self.theImage, filename: "smile")
@@ -244,3 +244,6 @@ The facial recognition library within ML Kit provides a lot of detail about face
 Using the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFace) and the [FirebaseVisionFaceContour API](https://firebase.google.com/docs/reference/android/com/google/firebase/ml/vision/face/FirebaseVisionFaceContour) extract some of the facial contours and annotate the image with them. You can use the provided `drawLine` function to assist you with this process. Feel free to experiment with different colors as you see fit.
 
 Would it be possible to use these contours to recognize if two images contained the same person? What else might these contours be used for? Discuss with your neighbors.
+
+
+
