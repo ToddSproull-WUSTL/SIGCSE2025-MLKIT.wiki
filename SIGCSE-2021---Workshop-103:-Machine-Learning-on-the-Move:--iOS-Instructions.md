@@ -4,7 +4,7 @@ iOS Workshop Instructions
     * Xcode 12.3 or later
     * CocoaPods 1.10 or later
 
-* Clone the [iOS ML Kit Template Application](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS "Instructions") in Xcode.
+* Clone the [iOS ML Kit Template Application](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
 
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator
 * Open up the terminal and navigate to the directory containing your Xcode project
