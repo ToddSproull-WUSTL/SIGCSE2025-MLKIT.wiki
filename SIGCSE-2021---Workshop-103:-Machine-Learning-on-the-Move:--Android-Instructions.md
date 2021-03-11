@@ -68,11 +68,7 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named `onFace` and replace it with the code below.
 
 ```
-    val bitmap = imageHolder.drawToBitmap()
 
-    val fbImage = FirebaseVisionImage.fromBitmap(bitmap)
-
-    val options = FirebaseVisionFaceDetectorOptions.Builder()
     val bitmap = imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
