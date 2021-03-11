@@ -245,5 +245,14 @@ Using the [FirebaseVisionFace API](https://firebase.google.com/docs/reference/an
 
 Would it be possible to use these contours to recognize if two images contained the same person? What else might these contours be used for? Discuss with your neighbors.
 
+# Installing your app onto a device
+
+Once you are finished modifying the code, you can install this app on your own device so that you can go show it off to all of your friends and colleagues. You will need to connect an iOS device to your computer and make sure Xcode recognizes it. Select your device from the dropdown menu used to pick the simulator.
+
+
+# Using the camera
+
+Code to interact with the camera has already been provided to you. The camera will only work with an iOS device, so make sure you have installed the app onto a device to test out this functionality.
+
 
 
