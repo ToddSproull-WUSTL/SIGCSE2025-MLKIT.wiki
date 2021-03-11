@@ -96,9 +96,9 @@ Find the method named imageLabeler and replace it with the code below.
                 let confidence = label.confidence
                 print("\(labelText), \(confidence)")
                 self.theLog.text += "\(labelText), \(confidence)" + "\n"
-                    self.theSpinner.stopAnimating()
-                }
             }
+            self.theSpinner.stopAnimating()
+        }
     }
 
 
