@@ -1,12 +1,13 @@
 iOS Workshop Instructions
 
 * Before we get started, please make sure you have the following software installed 
-    * Xcode 12.3 or later
-    * CocoaPods 1.10 or later
+    * [Xcode 12.3] (https://developer.apple.com/xcode/) or later
+    * [CocoaPods 1.10](https://cocoapods.org/) or later 
 
 * Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2021-MLKit-iOS "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
 
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator (select the iPhone 12 Pro)
+* Close Xcode
 * Open up the terminal and navigate to the directory containing your Xcode project
 * Run the command ```pod init```
 * Open up the Podfile and paste in the code below the line # Pods for MLKitDemo
@@ -29,7 +30,6 @@ The first example we will introduce is text recognition using ML Kit.
 Find the method textRecognition, replace the contents of that method with the code below. Next, test out text recognition in the simulator.
 
 ```
-    @IBAction func textRecognition(_ sender: Any) {
         
         //Start the spinner while beginning the text recognition process
         theSpinner.startAnimating()
@@ -60,7 +60,6 @@ Find the method textRecognition, replace the contents of that method with the co
 
        } //end textRecognizer Process
         
-    } //END OF FUNCTION, DO NOT COPY THIS LINE
 
 
 ```   
@@ -72,8 +71,6 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named imageLabeler and replace the contents of that function with the code below.
 
 ```
-
-    @IBAction func imageLabeling(_ sender: Any) {
         
         theSpinner.startAnimating()
 
@@ -103,18 +100,14 @@ Find the method named imageLabeler and replace the contents of that function wit
                      self.theLog.text += "No objects labeled" + "\n"
                }
         }
-    } //END OF FUNCTION, DO NOT COPY THIS LINE
-
 
 ```
 
 # ML Kit Exercise 3 - Face Recognition
 
- This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace the contents of that functionwith the code below.
+ This exercise demonstrates Face Recognition in ML Kit. Find the method named faceDetection and replace the contents of that function with the code below.
 
-```
-    @IBAction func faceRecognition(_ sender: Any) {
-        
+```        
          theSpinner.startAnimating()
 
 
@@ -185,10 +178,7 @@ Find the method named imageLabeler and replace the contents of that function wit
          self.theSpinner.stopAnimating()
 
        }  //end faceDetector.process
-       
-       
-    } //END OF FUNCTION, DO NOT COPY THIS LINE
-    
+           
 
 ```
 
