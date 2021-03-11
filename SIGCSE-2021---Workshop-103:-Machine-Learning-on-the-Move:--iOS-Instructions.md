@@ -58,7 +58,7 @@ Find the method textRecognition, replace the contents of that method with the co
             //Stop the spinner
             self.theSpinner.stopAnimating()
 
-       } //end textRecognizer Process
+       } //end textRecognizer process
         
 
 
@@ -99,7 +99,7 @@ Find the method named imageLabeler and replace the contents of that function wit
                if(labels.count < 1){
                      self.theLog.text += "No objects labeled" + "\n"
                }
-        }
+        } //end imageLabeler process
 
 ```
 
@@ -177,7 +177,7 @@ Find the method named imageLabeler and replace the contents of that function wit
           //Done processing, stop the spinner
          self.theSpinner.stopAnimating()
 
-       }  //end faceDetector.process
+       }  //end faceDetector process
            
 
 ```
