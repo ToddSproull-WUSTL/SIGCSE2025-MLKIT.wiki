@@ -98,6 +98,9 @@ Find the method named imageLabeler and replace it with the code below.
                 self.theLog.text += "\(labelText), \(confidence)" + "\n"
             }
             self.theSpinner.stopAnimating()
+               if(labels.count < 1){
+                              self.theLog.text += "No objects labeled" + "\n"
+               }
         }
     }
 
