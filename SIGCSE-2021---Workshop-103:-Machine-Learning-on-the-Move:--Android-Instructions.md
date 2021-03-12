@@ -29,7 +29,8 @@ Find the empty method `onText` and replace it with the code below:
                 toTextBox("Error", "Text recognition error")
                 toTextBox("Error", it)
             }
- 
+        toTextBox("Finished", "Text Recognition Complete")
+
 ```   
 
 # ML Kit Exercise 2 - Image Labeling
@@ -59,6 +60,8 @@ Find the method named `onLabel` and replace it with the code below.
             .addOnFailureListener {
                 toTextBox("Error", "Image label error")
             }
+        toTextBox("Finished", "Object Labelling Complete")
+
 ```
 
 # ML Kit Exercise 3 - Face Recognition
@@ -100,6 +103,8 @@ Find the method named `onFace` and replace it with the code below.
             .addOnFailureListener {
                 toTextBox("Error", "Face detection error")
             }
+        toTextBox("Finished", "Face Recognition Complete")
+
 ```
 
 # Adding your own images
