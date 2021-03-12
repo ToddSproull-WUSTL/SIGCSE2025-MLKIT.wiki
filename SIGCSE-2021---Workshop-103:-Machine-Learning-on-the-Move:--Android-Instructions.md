@@ -24,22 +24,25 @@ The first example we will introduce is text recognition using ML Kit.
 Find the empty method `onText` and replace it with the code below:
 
 ```
-     val bitmap = imageHolder.drawToBitmap()
+        val bitmap = imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
         val recognizer = TextRecognition.getClient()
 
         recognizer.process(image)
-            .addOnSuccessListener { visionText ->
-                toTextBox("Text Found", visionText.text)
-            }
-            .addOnFailureListener {
-                toTextBox("Error", "Text recognition error")
-                toTextBox("Error", it)
-            }
-        toTextBox("Finished", "Text Recognition Complete")
+                .addOnSuccessListener { visionText ->
+                    for(line in visionText.textBlocks) {
+                        drawBox(line.boundingBox!!, line.text, Color.BLUE, Color.GREEN)
+                    }
+                    toTextBox("Text Found", visionText.text)
+                    toTextBox("Finished", "Text Recognition Complete")
 
+                }
+                .addOnFailureListener {
+                    toTextBox("Error", "Text recognition error")
+                    toTextBox("Error", it)
+                }
 ```   
 
 # ML Kit Exercise 2 - Image Labeling
@@ -49,27 +52,29 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named `onLabel` and replace it with the code below.
 
 ```
-     val bitmap = imageHolder.drawToBitmap()
+        val bitmap = imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
         val labeler = ImageLabeling.getClient(ImageLabelerOptions.DEFAULT_OPTIONS)
 
         labeler.process(image)
-            .addOnSuccessListener { labels ->
-                for (label in labels) {
-                    val text = label.text
-                    val index = label.index
-                    val confidence = label.confidence
-                    toTextBox("Item", text)
-                    toTextBox("Index", index)
-                    toTextBox("Confidence", confidence)
+                .addOnSuccessListener { labels ->
+                    for (label in labels) {
+                        val text = label.text
+                        val index = label.index
+                        val confidence = label.confidence
+                        toTextBox("Item", text)
+                        toTextBox("Index", index)
+                        toTextBox("Confidence", confidence)
+                        toTextBox("Finished", "Object Labelling Complete")
+
+                    }
                 }
-            }
-            .addOnFailureListener {
-                toTextBox("Error", "Image label error")
-            }
-        toTextBox("Finished", "Object Labelling Complete")
+                .addOnFailureListener {
+                    toTextBox("Error", "Image label error")
+                }
+
 
 ```
 
@@ -80,39 +85,52 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named `onFace` and replace it with the code below.
 
 ```
-
-    val bitmap = imageHolder.drawToBitmap()
+val bitmap = imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
         val options = FaceDetectorOptions.Builder()
-            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
-            .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
-            .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
-            .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
-            .build()
+                .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+                .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
+                .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
+                .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
+                .build()
 
         val detector = FaceDetection.getClient(options)
 
 
         detector.process(image)
-            .addOnSuccessListener { faces ->
-                for(face in faces) {
-                    val bounds = face.boundingBox
-                    val rotY = face.headEulerAngleY // Head is rotated to the right rotY degrees
-                    val rotZ = face.headEulerAngleZ // Head is tilted sideways rotZ degrees
+                .addOnSuccessListener { faces ->
+                    for(face in faces) {
+                        val bounds = face.boundingBox
+                        val rotY = face.headEulerAngleY // Head is rotated to the right rotY degrees
+                        val rotZ = face.headEulerAngleZ // Head is tilted sideways rotZ degrees
 
-                    toTextBox("Bounds", bounds)
-                    toTextBox("Angle Y", rotY)
-                    toTextBox("Angle Z", rotZ)
+                        toTextBox("Bounds", bounds)
+                        toTextBox("Angle Y", rotY)
+                        toTextBox("Angle Z", rotZ)
 
+                        val nose = face.getLandmark(FaceLandmark.NOSE_BASE)
+                        addImage(nose.position.x + 10, nose.position.y - 30, bounds, -rotZ, "marx")
+
+                        val leftEyeContour = face.getContour(FaceContour.LEFT_EYE)
+                        //drawLine(leftEyeContour.points, Color.GREEN)
+
+                        if (face.smilingProbability != Face.UNCOMPUTED_PROBABILITY) {
+                            val smileProb = face.smilingProbability
+                            if(smileProb > .8) {
+                                toTextBox("Smiling", "Yes!")
+                            } else {
+                                toTextBox("Smiling", "No =(")
+                            }
+                        }
+                    }
+                    toTextBox("Finished", "Face Recognition Complete")
 
                 }
-            }
-            .addOnFailureListener {
-                toTextBox("Error", "Face detection error")
-            }
-        toTextBox("Finished", "Face Recognition Complete")
+                .addOnFailureListener {
+                    toTextBox("Error", "Face detection error")
+                }
 
 ```
 
