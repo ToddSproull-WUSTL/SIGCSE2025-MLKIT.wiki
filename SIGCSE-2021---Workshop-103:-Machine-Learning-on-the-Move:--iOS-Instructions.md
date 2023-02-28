@@ -34,7 +34,10 @@ Find the method textRecognition, replace the contents of that method with the co
         //Start the spinner while beginning the text recognition process
         theSpinner.startAnimating()
 
-        let textRecognizer = TextRecognizer.textRecognizer()
+        var options: CommonTextRecognizerOptions = TextRecognizerOptions.init() 
+        let textRecognizer = TextRecognizer.textRecognizer(options: options)
+
+
         let visionImage = VisionImage(image: theImage.image!)
        
         //Pass in image and print all text blocks found
