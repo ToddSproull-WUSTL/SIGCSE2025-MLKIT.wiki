@@ -1,7 +1,7 @@
 iOS Workshop Instructions for [ML Kit](https://developers.google.com/ml-kit)
 
 * Before we get started, please make sure you have the following software installed 
-    * [Xcode 12.3](https://developer.apple.com/xcode/) or later
+    * [Xcode 14.2](https://developer.apple.com/xcode/) or later
     * [CocoaPods 1.10](https://cocoapods.org/) or later 
 
 * For people with Macs running the Apple silicon processor (such as the M1, M2) we need to run Xcode with Rosetta.
