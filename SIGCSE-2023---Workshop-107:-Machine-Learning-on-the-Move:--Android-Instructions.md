@@ -5,15 +5,9 @@ iOS Workshop Instructions
 
 * Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Get from Version Control..." option on the Android Studio home screen. When the app is loaded for the first time it will take a couple of minutes for the necessary libraries to be downloaded.
 
-* Add the necessary libraries to the dependencies section of the app level build.gradle file, then sync Gradle:
-```
-    implementation 'com.google.mlkit:face-detection:16.0.4'
-    implementation 'com.google.mlkit:image-labeling:17.0.2'
-    implementation 'com.google.android.gms:play-services-mlkit-face-detection:16.1.3'
-    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:16.1.3'
-```
+* As you go, you'll be inserting code that relies on the MLKit libraries. It is usually best to let Android Studio handle updating the Gradle files and managing the imports. Be sure to ask if you need help with this!
 
-* Android Studio now comes with a Virtual Device pre-installed, which should work for this exercise. If you need to set up a virtual device, this can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 3 phone with Android API 30 is recommended. You may have to download the AndroidOS image to complete this process.
+* If you need to set up a virtual device, this can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 6 phone with Android API 33 is recommended. You may have to download the AndroidOS image to complete this process.
 
 
 
