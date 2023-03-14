@@ -5,7 +5,13 @@ iOS Workshop Instructions
 
 * Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Get from Version Control..." option on the Android Studio home screen. When the app is loaded for the first time it will take a couple of minutes for the necessary libraries to be downloaded.
 
-* As you go, you'll be inserting code that relies on the MLKit libraries. It is usually best to let Android Studio handle updating the Gradle files and managing the imports. Be sure to ask if you need help with this!
+Add the necessary libraries to the dependencies section of the app level build.gradle file, then sync Gradle:
+
+```
+    implementation 'com.google.mlkit:face-detection:16.1.5'
+    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:18.0.2'
+    implementation 'com.google.mlkit:image-labeling:17.0.7'
+```
 
 * If you need to set up a virtual device, this can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 6 phone with Android API 33 is recommended. You may have to download the AndroidOS image to complete this process.
 
@@ -22,21 +28,21 @@ Find the empty method `onText` and replace it with the code below:
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
-        val recognizer = TextRecognition.getClient()
+        val recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
 
         recognizer.process(image)
-                .addOnSuccessListener { visionText ->
-                    for(line in visionText.textBlocks) {
-                        drawBox(line.boundingBox!!, line.text, Color.BLUE, Color.GREEN)
-                    }
-                    toTextBox("Text Found", visionText.text)
-                    toTextBox("Finished", "Text Recognition Complete")
+            .addOnSuccessListener { visionText ->
+                for(line in visionText.textBlocks) {
+                    drawBox(line.boundingBox!!, line.text, Color.BLUE, Color.GREEN)
+                }
+                toTextBox("Text Found", visionText.text)
+                toTextBox("Finished", "Text Recognition Complete")
 
-                }
-                .addOnFailureListener {
-                    toTextBox("Error", "Text recognition error")
-                    toTextBox("Error", it)
-                }
+            }
+            .addOnFailureListener {
+                toTextBox("Error", "Text recognition error")
+                toTextBox("Error", it)
+            }
 ```   
 
 # ML Kit Exercise 2 - Image Labeling
@@ -53,21 +59,21 @@ Find the method named `onLabel` and replace it with the code below.
         val labeler = ImageLabeling.getClient(ImageLabelerOptions.DEFAULT_OPTIONS)
 
         labeler.process(image)
-                .addOnSuccessListener { labels ->
-                    for (label in labels) {
-                        val text = label.text
-                        val index = label.index
-                        val confidence = label.confidence
-                        toTextBox("Item", text)
-                        toTextBox("Index", index)
-                        toTextBox("Confidence", confidence)
-                        toTextBox("Finished", "Object Labelling Complete")
+            .addOnSuccessListener { labels ->
+                for (label in labels) {
+                    val text = label.text
+                    val index = label.index
+                    val confidence = label.confidence
+                    toTextBox("Item", text)
+                    toTextBox("Index", index)
+                    toTextBox("Confidence", confidence)
+                    toTextBox("Finished", "Object Labelling Complete")
 
-                    }
                 }
-                .addOnFailureListener {
-                    toTextBox("Error", "Image label error")
-                }
+            }
+            .addOnFailureListener {
+                toTextBox("Error", "Image label error")
+            }
 
 
 ```
@@ -79,52 +85,53 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named `onFace` and replace it with the code below.
 
 ```
-val bitmap = imageHolder.drawToBitmap()
+        val bitmap = imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
         val options = FaceDetectorOptions.Builder()
-                .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
-                .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
-                .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
-                .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
-                .build()
+            .setPerformanceMode(FaceDetectorOptions.PERFORMANCE_MODE_ACCURATE)
+            .setLandmarkMode(FaceDetectorOptions.LANDMARK_MODE_ALL)
+            .setClassificationMode(FaceDetectorOptions.CLASSIFICATION_MODE_ALL)
+            .setContourMode(FaceDetectorOptions.CONTOUR_MODE_ALL)
+            .build()
 
         val detector = FaceDetection.getClient(options)
 
 
         detector.process(image)
-                .addOnSuccessListener { faces ->
-                    for(face in faces) {
-                        val bounds = face.boundingBox
-                        val rotY = face.headEulerAngleY // Head is rotated to the right rotY degrees
-                        val rotZ = face.headEulerAngleZ // Head is tilted sideways rotZ degrees
+            .addOnSuccessListener { faces ->
+                for(face in faces) {
+                    val bounds = face.boundingBox
+                    val rotY = face.headEulerAngleY // Head is rotated to the right rotY degrees
+                    val rotZ = face.headEulerAngleZ // Head is tilted sideways rotZ degrees
 
-                        toTextBox("Bounds", bounds)
-                        toTextBox("Angle Y", rotY)
-                        toTextBox("Angle Z", rotZ)
+                    toTextBox("Bounds", bounds)
+                    toTextBox("Angle Y", rotY)
+                    toTextBox("Angle Z", rotZ)
 
-                        val nose = face.getLandmark(FaceLandmark.NOSE_BASE)
+                    val nose = face.getLandmark(FaceLandmark.NOSE_BASE)
+                    if(nose != null) {
                         addImage(nose.position.x + 10, nose.position.y - 30, bounds, -rotZ, "marx")
+                    }
 
-                        val leftEyeContour = face.getContour(FaceContour.LEFT_EYE)
-                        //drawLine(leftEyeContour.points, Color.GREEN)
-
-                        if (face.smilingProbability != Face.UNCOMPUTED_PROBABILITY) {
-                            val smileProb = face.smilingProbability
-                            if(smileProb > .8) {
-                                toTextBox("Smiling", "Yes!")
-                            } else {
-                                toTextBox("Smiling", "No =(")
-                            }
+                    val leftEyeContour = face.getContour(FaceContour.LEFT_EYE)
+                    //drawLine(leftEyeContour.points, Color.GREEN)
+                    val smileProb = face.smilingProbability
+                    if (smileProb != null) {
+                        if(smileProb > .8) {
+                            toTextBox("Smiling", "Yes!")
+                        } else {
+                            toTextBox("Smiling", "No =(")
                         }
                     }
-                    toTextBox("Finished", "Face Recognition Complete")
+                }
+                toTextBox("Finished", "Face Recognition Complete")
 
-                }
-                .addOnFailureListener {
-                    toTextBox("Error", "Face detection error")
-                }
+            }
+            .addOnFailureListener {
+                toTextBox("Error", "Face detection error")
+            }
 
 ```
 
