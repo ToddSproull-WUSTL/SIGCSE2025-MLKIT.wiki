@@ -36,7 +36,7 @@ Find the method textRecognition, replace the contents of that method with the co
         //Start the spinner while beginning the text recognition process
         theSpinner.startAnimating()
 
-        var options: CommonTextRecognizerOptions = TextRecognizerOptions.init() 
+        let options: CommonTextRecognizerOptions = TextRecognizerOptions.init() 
         let textRecognizer = TextRecognizer.textRecognizer(options: options)
 
 
