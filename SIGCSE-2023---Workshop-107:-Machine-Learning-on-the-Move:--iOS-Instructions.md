@@ -1,11 +1,13 @@
 iOS Workshop Instructions for [ML Kit](https://developers.google.com/ml-kit)
 
 * Before we get started, please make sure you have the following software installed 
-    * [Xcode 14.2](https://developer.apple.com/xcode/) or later
-    * [CocoaPods 1.10](https://cocoapods.org/) or later 
+    * [Xcode 15.1](https://developer.apple.com/xcode/) or later
+    * [CocoaPods 1.14](https://cocoapods.org/) or later 
 
-* For people with Macs running the Apple silicon processor (such as the M1, M2) we need to run Xcode with Rosetta.
-    * In your Applications folder, right-click on Xcode, select Get Info, and check "Open using Rosetta" under the General section 
+<!-- * For people with Macs running the Apple silicon processor (such as the M1, M2) we need to run Xcode with Rosetta.
+    * In your Applications folder, right-click on Xcode, select Get Info, and check "Open using Rosetta" under the General section  -->
+
+
 * Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2023-MLKit-iOS.git "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
 
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator 
