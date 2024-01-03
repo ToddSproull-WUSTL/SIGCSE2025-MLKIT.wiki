@@ -17,8 +17,6 @@ iOS Workshop Instructions for [ML Kit](https://developers.google.com/ml-kit)
   pod 'GoogleMLKit/FaceDetection'
   pod 'GoogleMLKit/TextRecognition'
   pod 'GoogleMLKit/ImageLabeling'
-
-
 ``` 
 
 
