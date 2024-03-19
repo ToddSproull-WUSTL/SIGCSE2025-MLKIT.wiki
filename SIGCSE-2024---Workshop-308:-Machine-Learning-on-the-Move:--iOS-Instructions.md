@@ -8,7 +8,7 @@ iOS Workshop Instructions for [ML Kit](https://developers.google.com/ml-kit)
     * In your Applications folder, right-click on Xcode, select Get Info, and check "Open using Rosetta" under the General section  -->
 
 
-* Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2023-MLKit-iOS.git "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
+* Clone the [iOS ML Kit Repo](https://github.com/ToddSproull-WUSTL/SIGCSE2024-MLKit-iOS.git "Instructions") in Xcode. (Select 'Clone' from the 'Source Control' menu)
 
 * Run the application in Xcode to make sure the app loads properly in the Xcode Simulator 
    * Select My Mac (Designed for iPad)
