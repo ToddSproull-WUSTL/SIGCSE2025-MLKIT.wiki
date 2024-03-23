@@ -9,7 +9,7 @@ Add the necessary libraries to the dependencies section of the app level build.g
 
 ```
     implementation 'com.google.mlkit:face-detection:16.1.5'
-    implementation 'com.google.android.gms:play-services-mlkit-text-recognition:18.0.2'
+    implementation 'com.google.mlkit:text-recognition:16.0.0'
     implementation 'com.google.mlkit:image-labeling:17.0.7'
 ```
 
