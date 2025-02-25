@@ -3,7 +3,7 @@ Android Workshop Instructions
 * Before we get started, please make sure you have the following software installed 
     * [Android Studio](https://developer.android.com/studio)
 
-* Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Get from Version Control..." option on the Android Studio home screen. When the app is loaded for the first time it will take a couple of minutes for the necessary libraries to be downloaded.
+* Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Clone Repository" option on the Android Studio home screen. When the app is loaded for the first time it will take a couple of minutes for the necessary libraries to be downloaded.
 
 Add the necessary libraries to the dependencies section of the app level build.gradle file, then sync Gradle:
 
