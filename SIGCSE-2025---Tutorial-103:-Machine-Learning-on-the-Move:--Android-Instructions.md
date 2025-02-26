@@ -5,14 +5,6 @@ Android Workshop Instructions
 
 * Download the [Android Template Application](https://github.com/digshake/SIGCSEML) and get it set up within Android Studio. The easiest way to do this is through the "Clone Repository" option on the Android Studio home screen. When the app is loaded for the first time it will take a couple of minutes for the necessary libraries to be downloaded.
 
-Add the necessary libraries to the dependencies section of the app level build.gradle file, then sync Gradle:
-
-```
-    implementation 'com.google.mlkit:face-detection:16.1.5'
-    implementation 'com.google.mlkit:text-recognition:16.0.0'
-    implementation 'com.google.mlkit:image-labeling:17.0.7'
-```
-
 * If you need to set up a virtual device, this can be done by going to Tools -> AVD Manager within Android Studio. Click the button to create a new device and follow the prompts. For this workshop, a Pixel 6 phone with Android API 33 is recommended. You may have to download the AndroidOS image to complete this process.
 
 
