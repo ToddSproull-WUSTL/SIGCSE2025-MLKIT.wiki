@@ -16,7 +16,7 @@ The first example we will introduce is text recognition using ML Kit.
 Find the empty method `onText` and replace it with the code below:
 
 ```
-        val bitmap = imageHolder.drawToBitmap()
+        val bitmap = binding.imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
@@ -44,7 +44,7 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named `onLabel` and replace it with the code below.
 
 ```
-        val bitmap = imageHolder.drawToBitmap()
+        val bitmap = binding.imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
@@ -77,7 +77,7 @@ The next exercise will demonstrate how to use Image Labeling in ML Kit.
 Find the method named `onFace` and replace it with the code below.
 
 ```
-        val bitmap = imageHolder.drawToBitmap()
+        val bitmap = binding.imageHolder.drawToBitmap()
 
         val image = InputImage.fromBitmap(bitmap, 0)
 
@@ -101,11 +101,6 @@ Find the method named `onFace` and replace it with the code below.
                     toTextBox("Bounds", bounds)
                     toTextBox("Angle Y", rotY)
                     toTextBox("Angle Z", rotZ)
-
-                    val nose = face.getLandmark(FaceLandmark.NOSE_BASE)
-                    if(nose != null) {
-                        addImage(nose.position.x + 10, nose.position.y - 30, bounds, -rotZ, "marx")
-                    }
 
                     val leftEyeContour = face.getContour(FaceContour.LEFT_EYE)
                     //drawLine(leftEyeContour.points, Color.GREEN)
